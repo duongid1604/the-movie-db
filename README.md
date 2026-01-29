@@ -1,97 +1,155 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Movie Database App
 
-# Getting Started
+A React Native mobile application for browsing movies using The Movie Database (TMDB) API. Users can explore movies by category, search for specific titles, view detailed information, and manage a personal watchlist.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Browse Movies**: View movies by category (Now Playing, Upcoming, Popular)
+- **Sort Options**: Sort movies alphabetically, by rating, or release date
+- **Search**: Search for movies by title
+- **Movie Details**: View comprehensive movie information including:
+  - Poster and basic info
+  - User score rating
+  - Cast members
+  - Director and writer credits
+  - Movie recommendations
+- **Watchlist**: Add/remove movies to a personal watchlist with persistent storage
+- **Internationalization**: i18n support using react-i18next
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** (CLI, not Expo)
+- **TypeScript**
+- **React Navigation** (Native Stack + Bottom Tabs)
+- **Zustand** - State management with AsyncStorage persistence
+- **Axios** - HTTP client for API calls
+- **react-i18next** - Internationalization
+- **react-native-localize** - Device locale detection
 
-```sh
-# Using npm
+## Project Structure
+
+```
+src/
+├── assets/
+│   └── images/           # App images and logo
+├── components/           # Reusable UI components
+│   ├── Dropdown.tsx
+│   ├── EmptyState.tsx
+│   ├── ErrorMessage.tsx
+│   ├── Header.tsx
+│   ├── LoadingSpinner.tsx
+│   ├── MovieCard.tsx
+│   └── UserScoreCircle.tsx
+├── constants/
+│   └── config.ts         # API config, colors, categories
+├── hooks/                # Custom React hooks
+│   ├── useDetailsScreen.ts
+│   ├── useHomeScreen.ts
+│   └── useWatchlistScreen.ts
+├── i18n/                 # Internationalization
+│   ├── en.ts             # English translations
+│   └── index.ts          # i18n configuration
+├── navigation/
+│   └── AppNavigator.tsx  # Navigation configuration
+├── screens/
+│   ├── DetailsScreen.tsx
+│   ├── HomeScreen.tsx
+│   └── WatchlistScreen.tsx
+├── services/
+│   └── api.ts            # TMDB API service
+├── store/
+│   └── useAppStore.ts    # Zustand store
+└── types/
+    └── index.ts          # TypeScript type definitions
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js >= 20
+- React Native CLI
+- Xcode (for iOS)
+- Android Studio (for Android)
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd DuongDylanNguyen
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Install iOS pods:
+```bash
+cd ios && pod install && cd ..
+```
+
+### Running the App
+
+**Start Metro bundler:**
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+**iOS:**
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Android:**
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Screens
 
-## Step 3: Modify your app
+### Home Screen
+- Category dropdown (Now Playing, Upcoming, Popular)
+- Sort by dropdown (Alphabetical, Rating, Release Date)
+- Search input with active state indicator
+- Movie list with pagination (Load More)
 
-Now that you have successfully run the app, let's make changes!
+### Details Screen
+- Movie poster and basic information
+- User score circle
+- Cast carousel
+- Recommendations carousel
+- Add/Remove from Watchlist button
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Watchlist Screen
+- User profile header
+- Filter and sort options
+- Saved movies list with remove functionality
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## State Management
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+The app uses Zustand for state management with the following persisted states:
+- Selected category preference
+- Selected sort option
+- Watchlist filter and order
+- User's watchlist
 
-## Congratulations! :tada:
+## Internationalization
 
-You've successfully run and modified your React Native App. :partying_face:
+The app supports internationalization using react-i18next. Translation files are located in `src/i18n/`.
 
-### Now what?
+To add a new language:
+1. Create a new translation file (e.g., `src/i18n/vi.ts`)
+2. Add the language to the resources in `src/i18n/index.ts`
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Troubleshooting
 
-# Troubleshooting
+If you encounter issues:
+- Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment)
+- For iOS, ensure CocoaPods are installed: `cd ios && pod install`
+- Clear Metro cache: `npm start -- --reset-cache`
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## License
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is for educational purposes.
